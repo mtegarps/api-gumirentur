@@ -1,0 +1,3175 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Car Rental API",
+        "description": "API Backend Sistem Penyewaan Mobil",
+        "contact": {
+            "email": "admin@carrental.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/api/v1",
+            "description": "Local Server"
+        }
+    ],
+    "paths": {
+        "/admin/bookings": {
+            "get": {
+                "tags": [
+                    "Admin - Bookings"
+                ],
+                "summary": "Daftar semua booking",
+                "operationId": "cc3bf1d2fda530951c5436965803c1dc",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "name": "car_id",
+                        "in": "query"
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query"
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query"
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Cari nomor booking/nama/email"
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar booking"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/bookings/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Bookings"
+                ],
+                "summary": "Detail booking",
+                "operationId": "c199ad1893e59b9b122118df070035e0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail booking"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Bookings"
+                ],
+                "summary": "Update data booking",
+                "operationId": "225eeebdadd3410ea8fbbf31785107ca",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Booking diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/bookings/{id}/confirm": {
+            "post": {
+                "tags": [
+                    "Admin - Bookings"
+                ],
+                "summary": "Konfirmasi booking",
+                "operationId": "e7dd37039bc750d64f6d1615fc9d2a69",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Booking dikonfirmasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/bookings/{id}/cancel": {
+            "post": {
+                "tags": [
+                    "Admin - Bookings"
+                ],
+                "summary": "Batalkan booking (admin)",
+                "operationId": "db5633995237f561780091dd400c7333",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Booking dibatalkan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/bookings/{id}/complete": {
+            "post": {
+                "tags": [
+                    "Admin - Bookings"
+                ],
+                "summary": "Selesaikan booking",
+                "operationId": "b7f71132955bac71528392128940d4a3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Booking selesai"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/cars": {
+            "get": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Daftar semua mobil (admin)",
+                "operationId": "813f694ff471a5ecee83c36536da9cd4",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "name": "type",
+                        "in": "query"
+                    },
+                    {
+                        "name": "search",
+                        "in": "query"
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar mobil"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Tambah mobil baru",
+                "operationId": "644b32a6e163d935bdd76df8312b9924",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "brand",
+                                    "model",
+                                    "year",
+                                    "license_plate",
+                                    "type",
+                                    "transmission",
+                                    "passenger_capacity",
+                                    "price_per_day"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Toyota Fortuner 2024"
+                                    },
+                                    "brand": {
+                                        "type": "string",
+                                        "example": "Toyota"
+                                    },
+                                    "model": {
+                                        "type": "string",
+                                        "example": "Fortuner"
+                                    },
+                                    "year": {
+                                        "type": "integer",
+                                        "example": 2024
+                                    },
+                                    "license_plate": {
+                                        "type": "string",
+                                        "example": "B9999XYZ"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "example": "SUV"
+                                    },
+                                    "transmission": {
+                                        "type": "string",
+                                        "example": "Automatic"
+                                    },
+                                    "passenger_capacity": {
+                                        "type": "integer",
+                                        "example": 7
+                                    },
+                                    "price_per_day": {
+                                        "type": "number",
+                                        "example": 750000
+                                    },
+                                    "color": {
+                                        "type": "string"
+                                    },
+                                    "fuel_type": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "facilities": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Mobil berhasil ditambahkan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/cars/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Detail mobil (admin)",
+                "operationId": "6be40e71527a54d35b767ae8a850f0e5",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail mobil"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Update mobil",
+                "operationId": "936013fabad3606a7bb29d5179e03f98",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Mobil berhasil diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Hapus mobil",
+                "operationId": "00d4b275e5be586f5770b45e798584f5",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Mobil berhasil dihapus"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/cars/{id}/upload-images": {
+            "post": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Upload foto mobil",
+                "operationId": "3e9ed2547e971b75917909f46f9c432b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "images[]": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Foto berhasil diupload"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/cars/{id}/update-status": {
+            "post": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Update status mobil",
+                "operationId": "f9ebc0285be2bbdf752270ce69258f02",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "status"
+                                ],
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "example": "available"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Status berhasil diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/cars/{id}/schedule-maintenance": {
+            "post": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Jadwalkan perawatan mobil",
+                "operationId": "1f1360143dc37e52c3dadfdcb522a245",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "maintenance_date"
+                                ],
+                                "properties": {
+                                    "maintenance_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2024-03-01"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Perawatan dijadwalkan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/cars/{id}/booking-history": {
+            "get": {
+                "tags": [
+                    "Admin - Cars"
+                ],
+                "summary": "Riwayat booking sebuah mobil",
+                "operationId": "594a9946cbc75cd599690d59f0f34742",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Riwayat booking"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/dashboard": {
+            "get": {
+                "tags": [
+                    "Admin - Dashboard"
+                ],
+                "summary": "Statistik utama dashboard",
+                "operationId": "b0ed019a69adb6162f87bc904dfee3b6",
+                "responses": {
+                    "200": {
+                        "description": "Statistik dashboard"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/dashboard/statistics": {
+            "get": {
+                "tags": [
+                    "Admin - Dashboard"
+                ],
+                "summary": "Statistik detail untuk grafik",
+                "operationId": "b9032d75278766e24386607a9c4daf50",
+                "responses": {
+                    "200": {
+                        "description": "Data statistik"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/dashboard/recent-activities": {
+            "get": {
+                "tags": [
+                    "Admin - Dashboard"
+                ],
+                "summary": "Aktivitas terbaru",
+                "operationId": "8c9f47cd8bb4690d1bcfefaf1590e78d",
+                "responses": {
+                    "200": {
+                        "description": "Aktivitas terbaru"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/locations": {
+            "get": {
+                "tags": [
+                    "Admin - Locations"
+                ],
+                "summary": "Daftar semua lokasi",
+                "operationId": "10ec7ba70abe5629565851dae60e96f8",
+                "responses": {
+                    "200": {
+                        "description": "Daftar lokasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Locations"
+                ],
+                "summary": "Tambah lokasi baru",
+                "operationId": "e64543e947271c6f4324e918f2173cba",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "address",
+                                    "city",
+                                    "province"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Cabang Yogyakarta"
+                                    },
+                                    "address": {
+                                        "type": "string"
+                                    },
+                                    "city": {
+                                        "type": "string",
+                                        "example": "Yogyakarta"
+                                    },
+                                    "province": {
+                                        "type": "string",
+                                        "example": "DI Yogyakarta"
+                                    },
+                                    "phone": {
+                                        "type": "string"
+                                    },
+                                    "opening_time": {
+                                        "type": "string",
+                                        "example": "08:00"
+                                    },
+                                    "closing_time": {
+                                        "type": "string",
+                                        "example": "20:00"
+                                    },
+                                    "latitude": {
+                                        "type": "number"
+                                    },
+                                    "longitude": {
+                                        "type": "number"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lokasi berhasil ditambahkan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/locations/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Locations"
+                ],
+                "summary": "Detail lokasi",
+                "operationId": "8ac483107d659d8143853e4f907e3c18",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail lokasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Locations"
+                ],
+                "summary": "Update lokasi",
+                "operationId": "691514052c4e8cb57971bc3c1d89de6c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lokasi diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Locations"
+                ],
+                "summary": "Hapus lokasi",
+                "operationId": "484f59bc3dadb7a5b66d98c80341c808",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lokasi dihapus"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/locations/{id}/toggle-status": {
+            "post": {
+                "tags": [
+                    "Admin - Locations"
+                ],
+                "summary": "Toggle status lokasi",
+                "operationId": "37e1d2af6b7025c553f450aeeb779b1f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Status diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/payments": {
+            "get": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Daftar semua pembayaran",
+                "operationId": "c02a9c6f36c599056aa6ae329c0c2804",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query"
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query"
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar pembayaran"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/payments/pending": {
+            "get": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Pembayaran menunggu verifikasi",
+                "operationId": "0dcc4cc79bd15f35157fc7ea9f5a3ee5",
+                "responses": {
+                    "200": {
+                        "description": "Daftar pembayaran pending"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/payments/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Detail pembayaran",
+                "operationId": "b067efb3689a1bc4d8a4c7f987cfd26e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail pembayaran"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/payments/{id}/verify": {
+            "post": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Verifikasi pembayaran",
+                "operationId": "98b24413c15ce7b6f347c596b50d6129",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "notes": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pembayaran terverifikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/payments/{id}/reject": {
+            "post": {
+                "tags": [
+                    "Admin - Payments"
+                ],
+                "summary": "Tolak pembayaran",
+                "operationId": "ebbfdc9943a02843897ef2204e11e7de",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "reason"
+                                ],
+                                "properties": {
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pembayaran ditolak"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/promotions": {
+            "get": {
+                "tags": [
+                    "Admin - Promotions"
+                ],
+                "summary": "Daftar semua promo",
+                "operationId": "9f60c61e5dc279685b212ddc92886846",
+                "responses": {
+                    "200": {
+                        "description": "Daftar promo"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Promotions"
+                ],
+                "summary": "Buat promo baru",
+                "operationId": "a2b617629e7e9138e51cee6a7a19e93b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "code",
+                                    "type",
+                                    "value",
+                                    "start_date",
+                                    "end_date"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Promo Lebaran"
+                                    },
+                                    "code": {
+                                        "type": "string",
+                                        "example": "LEBARAN20"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "example": "percentage"
+                                    },
+                                    "value": {
+                                        "type": "number",
+                                        "example": 20
+                                    },
+                                    "min_transaction": {
+                                        "type": "number"
+                                    },
+                                    "max_discount": {
+                                        "type": "number"
+                                    },
+                                    "usage_limit": {
+                                        "type": "integer"
+                                    },
+                                    "start_date": {
+                                        "type": "string",
+                                        "example": "2024-03-01"
+                                    },
+                                    "end_date": {
+                                        "type": "string",
+                                        "example": "2024-04-30"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Promo berhasil dibuat"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/promotions/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Promotions"
+                ],
+                "summary": "Detail promo",
+                "operationId": "9b173b9f8c72d182f8fcc1db83e68250",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail promo"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Promotions"
+                ],
+                "summary": "Update promo",
+                "operationId": "1da8e20bcd15b91f9c86172b52bb4ffc",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Promo diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Promotions"
+                ],
+                "summary": "Hapus promo",
+                "operationId": "c4019a0e33a732cb5b33bc208061e956",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Promo dihapus"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/promotions/{id}/toggle-status": {
+            "post": {
+                "tags": [
+                    "Admin - Promotions"
+                ],
+                "summary": "Toggle status aktif promo",
+                "operationId": "3cf7ea460325487108b6e0adeb638ad7",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Status promo diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reports/bookings": {
+            "get": {
+                "tags": [
+                    "Admin - Reports"
+                ],
+                "summary": "Laporan booking",
+                "operationId": "87bafbe743d8a2b13e3b5190a5cc1544",
+                "parameters": [
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Laporan booking"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reports/revenue": {
+            "get": {
+                "tags": [
+                    "Admin - Reports"
+                ],
+                "summary": "Laporan pendapatan",
+                "operationId": "0c34d0c5d5dbfd4504b03492f79d5153",
+                "parameters": [
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "name": "group_by",
+                        "in": "query",
+                        "description": "daily|monthly|yearly"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Laporan pendapatan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reports/cars-performance": {
+            "get": {
+                "tags": [
+                    "Admin - Reports"
+                ],
+                "summary": "Laporan performa mobil",
+                "operationId": "514802a3e0298fbc7c59d37c2e84cd37",
+                "parameters": [
+                    {
+                        "name": "date_from",
+                        "in": "query"
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Laporan performa mobil"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reports/user-statistics": {
+            "get": {
+                "tags": [
+                    "Admin - Reports"
+                ],
+                "summary": "Statistik pengguna",
+                "operationId": "84259cc995c5e16454df26ca1ee16398",
+                "responses": {
+                    "200": {
+                        "description": "Statistik user"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reports/export": {
+            "post": {
+                "tags": [
+                    "Admin - Reports"
+                ],
+                "summary": "Export laporan",
+                "operationId": "7538430b7d4b69a39429adc49a330759",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "report_type": {
+                                        "type": "string",
+                                        "example": "bookings"
+                                    },
+                                    "format": {
+                                        "type": "string",
+                                        "example": "excel"
+                                    },
+                                    "date_from": {
+                                        "type": "string"
+                                    },
+                                    "date_to": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Export berhasil"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reviews": {
+            "get": {
+                "tags": [
+                    "Admin - Reviews"
+                ],
+                "summary": "Daftar semua review",
+                "operationId": "3c3a8379278d2c1bea87ed96d7c2dab3",
+                "parameters": [
+                    {
+                        "name": "is_approved",
+                        "in": "query"
+                    },
+                    {
+                        "name": "car_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar review"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reviews/pending": {
+            "get": {
+                "tags": [
+                    "Admin - Reviews"
+                ],
+                "summary": "Review menunggu persetujuan",
+                "operationId": "c96913d0f9dcd5e3e6e584680fc100c6",
+                "responses": {
+                    "200": {
+                        "description": "Review pending"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reviews/{id}/approve": {
+            "post": {
+                "tags": [
+                    "Admin - Reviews"
+                ],
+                "summary": "Setujui review",
+                "operationId": "83813c43c4f37f58a01ea4f70a04ba38",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Review disetujui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reviews/{id}/reject": {
+            "post": {
+                "tags": [
+                    "Admin - Reviews"
+                ],
+                "summary": "Tolak review",
+                "operationId": "57a3305b46d5c31926223de6ee371483",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Review ditolak"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reviews/{id}/feature": {
+            "post": {
+                "tags": [
+                    "Admin - Reviews"
+                ],
+                "summary": "Toggle featured review",
+                "operationId": "4b022cc19224d1fe798035e79e6b63cb",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Status featured diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reviews/{id}": {
+            "delete": {
+                "tags": [
+                    "Admin - Reviews"
+                ],
+                "summary": "Hapus review",
+                "operationId": "c18b2fa1423e7340d4a752449889870b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Review dihapus"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/settings": {
+            "get": {
+                "tags": [
+                    "Admin - Settings"
+                ],
+                "summary": "Semua pengaturan",
+                "operationId": "4f90a16bab2d276d22996aaa8cf260ff",
+                "responses": {
+                    "200": {
+                        "description": "Pengaturan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/settings/group/{group}": {
+            "get": {
+                "tags": [
+                    "Admin - Settings"
+                ],
+                "summary": "Pengaturan berdasarkan grup",
+                "operationId": "b71c4c3969465f04bb6036cd80b27394",
+                "parameters": [
+                    {
+                        "name": "group",
+                        "in": "path",
+                        "description": "general|contact|payment|notification",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pengaturan grup"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/settings/public": {
+            "get": {
+                "tags": [
+                    "Settings"
+                ],
+                "summary": "Pengaturan publik (kontak, info umum)",
+                "operationId": "884d71689cb4f805e7eca3b37f93a1b4",
+                "responses": {
+                    "200": {
+                        "description": "Pengaturan publik"
+                    }
+                }
+            }
+        },
+        "/admin/settings/update": {
+            "post": {
+                "tags": [
+                    "Admin - Settings"
+                ],
+                "summary": "Update banyak pengaturan sekaligus",
+                "operationId": "b02f8b714a24364401e20dfb5b6ec0a1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "settings": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string"
+                                                },
+                                                "value": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pengaturan berhasil diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/settings/update-contact": {
+            "post": {
+                "tags": [
+                    "Admin - Settings"
+                ],
+                "summary": "Update pengaturan kontak",
+                "operationId": "dcb2c1d1fb4294ceee4c5078053e0ec1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "contact_email": {
+                                        "type": "string"
+                                    },
+                                    "contact_phone": {
+                                        "type": "string"
+                                    },
+                                    "contact_whatsapp": {
+                                        "type": "string"
+                                    },
+                                    "contact_address": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Kontak berhasil diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/settings/update-payment": {
+            "post": {
+                "tags": [
+                    "Admin - Settings"
+                ],
+                "summary": "Update pengaturan pembayaran (rekening bank)",
+                "operationId": "c19cedbf9f2cad918c8db9d1a4de6f6a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "bank_name_1": {
+                                        "type": "string"
+                                    },
+                                    "bank_account_number_1": {
+                                        "type": "string"
+                                    },
+                                    "bank_account_holder_1": {
+                                        "type": "string"
+                                    },
+                                    "bank_name_2": {
+                                        "type": "string"
+                                    },
+                                    "bank_account_number_2": {
+                                        "type": "string"
+                                    },
+                                    "bank_account_holder_2": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pengaturan pembayaran berhasil diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/users": {
+            "get": {
+                "tags": [
+                    "Admin - Users"
+                ],
+                "summary": "Daftar semua user",
+                "operationId": "d7038ec6c8f1e4a256a01c2c91a465fc",
+                "parameters": [
+                    {
+                        "name": "role",
+                        "in": "query"
+                    },
+                    {
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "name": "search",
+                        "in": "query"
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar user"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Users"
+                ],
+                "summary": "Buat user baru",
+                "operationId": "214a748b80403ec059c9e8bf614b513a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password",
+                                    "phone",
+                                    "role"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "example": "user"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "example": "active"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User berhasil dibuat"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/users/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Users"
+                ],
+                "summary": "Detail user",
+                "operationId": "9c4e6a8b24c5d557026bbe6f44d1b1b4",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail user"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Users"
+                ],
+                "summary": "Update user",
+                "operationId": "76b2aa8628eb225952ba79b32fcfb3e1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Users"
+                ],
+                "summary": "Hapus user",
+                "operationId": "93e30ba3bf1e32e2d3e4278f534e85cb",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User dihapus"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/users/{id}/block": {
+            "post": {
+                "tags": [
+                    "Admin - Users"
+                ],
+                "summary": "Blokir user",
+                "operationId": "150d0c8885bc1fba8b4f4f4c93a6c921",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User diblokir"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/users/{id}/unblock": {
+            "post": {
+                "tags": [
+                    "Admin - Users"
+                ],
+                "summary": "Aktifkan kembali user",
+                "operationId": "473fd728aa90cc9fe9b6bcbd21ca1208",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User diaktifkan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/register": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Register akun baru",
+                "operationId": "c47a1b563e5e8bc3c7b962f893981e84",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password",
+                                    "phone"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "john@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password123"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "example": "password123"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "081234567890"
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "example": "Jl. Contoh No.1"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registrasi berhasil"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login",
+                "operationId": "1ff9c65c5cd1a8e0786e318eed856972",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "admin@carrental.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login berhasil"
+                    },
+                    "401": {
+                        "description": "Kredensial salah"
+                    }
+                }
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Logout",
+                "operationId": "eae6a8251a6469bbabe454860f64cf37",
+                "responses": {
+                    "200": {
+                        "description": "Logout berhasil"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/me": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Data user saat ini",
+                "operationId": "257a57ee6760f86fb4b11ff94dba1f38",
+                "responses": {
+                    "200": {
+                        "description": "Data user"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/profile": {
+            "put": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Update profil",
+                "operationId": "ad51dd8088f0445b07a18ae49420aa75",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string"
+                                    },
+                                    "address": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Profil diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/auth/change-password": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Ganti password",
+                "operationId": "6e69871a4fd61a5cb4367e704fe43c65",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "current_password",
+                                    "new_password",
+                                    "new_password_confirmation"
+                                ],
+                                "properties": {
+                                    "current_password": {
+                                        "type": "string"
+                                    },
+                                    "new_password": {
+                                        "type": "string"
+                                    },
+                                    "new_password_confirmation": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Password berhasil diganti"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/notifications": {
+            "get": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Daftar notifikasi",
+                "operationId": "3f4e64b32f50324a648786dcd375a97e",
+                "responses": {
+                    "200": {
+                        "description": "List notifikasi"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/notifications/{id}/read": {
+            "post": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Tandai notifikasi sudah dibaca",
+                "operationId": "42a173f1f5044d29840042c6bec032c3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Notifikasi ditandai dibaca"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/notifications/mark-all-read": {
+            "post": {
+                "tags": [
+                    "Notifications"
+                ],
+                "summary": "Tandai semua notifikasi sudah dibaca",
+                "operationId": "730554f029eac565ed2091ccc6bb9ca8",
+                "responses": {
+                    "200": {
+                        "description": "Semua notifikasi ditandai dibaca"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/bookings/guest": {
+            "post": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Buat booking tanpa login (Guest)",
+                "operationId": "2f23b51b175e7ed9d6b6c22faa4d06b3",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "car_id",
+                                    "guest_name",
+                                    "guest_email",
+                                    "guest_phone",
+                                    "pickup_location_id",
+                                    "return_location_id",
+                                    "pickup_date",
+                                    "return_date"
+                                ],
+                                "properties": {
+                                    "car_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "guest_name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "guest_email": {
+                                        "type": "string",
+                                        "example": "john@example.com"
+                                    },
+                                    "guest_phone": {
+                                        "type": "string",
+                                        "example": "081234567890"
+                                    },
+                                    "guest_address": {
+                                        "type": "string"
+                                    },
+                                    "pickup_location_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "return_location_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "pickup_date": {
+                                        "type": "string",
+                                        "example": "2024-03-01"
+                                    },
+                                    "return_date": {
+                                        "type": "string",
+                                        "example": "2024-03-03"
+                                    },
+                                    "facilities": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "quantity": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "promo_code": {
+                                        "type": "string"
+                                    },
+                                    "need_delivery": {
+                                        "type": "boolean"
+                                    },
+                                    "delivery_address": {
+                                        "type": "string"
+                                    },
+                                    "notes": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Booking berhasil dibuat"
+                    },
+                    "400": {
+                        "description": "Mobil tidak tersedia"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                }
+            }
+        },
+        "/bookings": {
+            "post": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Buat booking (user terautentikasi)",
+                "operationId": "b27d6bdff39fc3017da7fa7406ba93e0",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "car_id",
+                                    "pickup_location_id",
+                                    "return_location_id",
+                                    "pickup_date",
+                                    "return_date"
+                                ],
+                                "properties": {
+                                    "car_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "pickup_location_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "return_location_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "pickup_date": {
+                                        "type": "string",
+                                        "example": "2024-03-01"
+                                    },
+                                    "return_date": {
+                                        "type": "string",
+                                        "example": "2024-03-03"
+                                    },
+                                    "facilities": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "quantity": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "promo_code": {
+                                        "type": "string"
+                                    },
+                                    "need_delivery": {
+                                        "type": "boolean"
+                                    },
+                                    "delivery_address": {
+                                        "type": "string"
+                                    },
+                                    "notes": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Booking berhasil dibuat"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/bookings/my-bookings": {
+            "get": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Riwayat booking user",
+                "operationId": "3baccc14b349d06ab1a65dd677519ed1",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar booking user"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/bookings/track/{bookingNumber}": {
+            "get": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Lacak booking dengan nomor & email (untuk guest)",
+                "operationId": "edb71a0f33cfdce6c5d74370b61b1bda",
+                "parameters": [
+                    {
+                        "name": "bookingNumber",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail booking"
+                    },
+                    "404": {
+                        "description": "Booking tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/bookings/{id}": {
+            "get": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Detail booking",
+                "operationId": "b6fae45d427b346debfca2646f1a624a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail booking"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/bookings/{id}/cancel": {
+            "post": {
+                "tags": [
+                    "Bookings"
+                ],
+                "summary": "Batalkan booking",
+                "operationId": "6940abe16c6e67fa2ec08a927edf42fd",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Booking dibatalkan"
+                    },
+                    "400": {
+                        "description": "Booking tidak bisa dibatalkan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/cars": {
+            "get": {
+                "tags": [
+                    "Cars"
+                ],
+                "summary": "Daftar mobil dengan filter",
+                "operationId": "5a4232faea14f4b6d28da69ed12170a1",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "SUV|Sedan|MPV|Hatchback|Van|Pickup"
+                    },
+                    {
+                        "name": "transmission",
+                        "in": "query",
+                        "description": "Manual|Automatic"
+                    },
+                    {
+                        "name": "min_price",
+                        "in": "query",
+                        "description": "Harga minimum per hari"
+                    },
+                    {
+                        "name": "max_price",
+                        "in": "query",
+                        "description": "Harga maksimum per hari"
+                    },
+                    {
+                        "name": "capacity",
+                        "in": "query",
+                        "description": "Kapasitas minimum penumpang"
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Cari nama/brand/model"
+                    },
+                    {
+                        "name": "pickup_date",
+                        "in": "query",
+                        "description": "Tanggal pickup (Y-m-d)"
+                    },
+                    {
+                        "name": "return_date",
+                        "in": "query",
+                        "description": "Tanggal return (Y-m-d)"
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "description": "price_asc|price_desc|rating|newest"
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Item per halaman"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar mobil berhasil diambil"
+                    }
+                }
+            }
+        },
+        "/cars/{id}": {
+            "get": {
+                "tags": [
+                    "Cars"
+                ],
+                "summary": "Detail mobil",
+                "operationId": "018ed5bf0dd975a8e657ae8e0c63a7d7",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail mobil"
+                    },
+                    "404": {
+                        "description": "Mobil tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/cars/{id}/availability": {
+            "get": {
+                "tags": [
+                    "Cars"
+                ],
+                "summary": "Cek ketersediaan mobil pada tanggal tertentu",
+                "operationId": "8f1d87068f36c63451bdb3ff0624a780",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "name": "pickup_date",
+                        "in": "query",
+                        "description": "Y-m-d",
+                        "required": true
+                    },
+                    {
+                        "name": "return_date",
+                        "in": "query",
+                        "description": "Y-m-d",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hasil cek ketersediaan"
+                    }
+                }
+            }
+        },
+        "/cars/check-availability": {
+            "post": {
+                "tags": [
+                    "Cars"
+                ],
+                "summary": "Cek ketersediaan banyak mobil sekaligus",
+                "operationId": "235325b823aa6c37c095c902dcfdcde4",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "pickup_date",
+                                    "return_date"
+                                ],
+                                "properties": {
+                                    "car_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "pickup_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "return_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Hasil cek ketersediaan"
+                    }
+                }
+            }
+        },
+        "/cars/{id}/unavailable-dates": {
+            "get": {
+                "tags": [
+                    "Cars"
+                ],
+                "summary": "Tanggal-tanggal yang tidak tersedia untuk mobil ini",
+                "operationId": "82cca4b4584a5f6d9e2756eaeda9f95f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar tanggal tidak tersedia"
+                    }
+                }
+            }
+        },
+        "/facilities": {
+            "get": {
+                "tags": [
+                    "Facilities"
+                ],
+                "summary": "Daftar semua fasilitas tambahan",
+                "operationId": "9500a16b62f288cc2b45cb196fce686a",
+                "responses": {
+                    "200": {
+                        "description": "Daftar fasilitas"
+                    }
+                }
+            }
+        },
+        "/locations": {
+            "get": {
+                "tags": [
+                    "Locations"
+                ],
+                "summary": "Daftar lokasi aktif",
+                "operationId": "2be5659d02ad51e62526d661084c6d41",
+                "responses": {
+                    "200": {
+                        "description": "Daftar lokasi"
+                    }
+                }
+            }
+        },
+        "/locations/{id}": {
+            "get": {
+                "tags": [
+                    "Locations"
+                ],
+                "summary": "Detail lokasi",
+                "operationId": "f028b6289f9fa4fdaf0fc910c48192b0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail lokasi"
+                    },
+                    "404": {
+                        "description": "Lokasi tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/payments": {
+            "post": {
+                "tags": [
+                    "Payments"
+                ],
+                "summary": "Buat record pembayaran",
+                "operationId": "d76fbf616c472ac17fdb6301ab3e0b41",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "booking_id",
+                                    "payment_method"
+                                ],
+                                "properties": {
+                                    "booking_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "payment_method": {
+                                        "type": "string",
+                                        "example": "bank_transfer"
+                                    },
+                                    "bank_name": {
+                                        "type": "string",
+                                        "example": "Bank BCA"
+                                    },
+                                    "account_number": {
+                                        "type": "string"
+                                    },
+                                    "account_holder": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Record pembayaran dibuat"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/payments/{id}/upload-proof": {
+            "post": {
+                "tags": [
+                    "Payments"
+                ],
+                "summary": "Upload bukti pembayaran",
+                "operationId": "50d5fa4bcca2f6cca629cf228e124fd5",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "payment_proof",
+                                    "payment_date"
+                                ],
+                                "properties": {
+                                    "payment_proof": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "payment_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Bukti pembayaran diupload"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/payments/booking/{bookingId}": {
+            "get": {
+                "tags": [
+                    "Payments"
+                ],
+                "summary": "Ambil pembayaran berdasarkan booking",
+                "operationId": "d16ec90f96cc08c887e441bc5dc2cf4e",
+                "parameters": [
+                    {
+                        "name": "bookingId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data pembayaran"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/promotions/validate": {
+            "post": {
+                "tags": [
+                    "Promotions"
+                ],
+                "summary": "Validasi kode promo",
+                "operationId": "6abd4329fd610b994d85aa6355d17cfd",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "code",
+                                    "subtotal"
+                                ],
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "example": "FIRST100"
+                                    },
+                                    "subtotal": {
+                                        "type": "number",
+                                        "example": 1500000
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Kode promo valid beserta nilai diskon"
+                    },
+                    "400": {
+                        "description": "Kode promo tidak valid"
+                    },
+                    "404": {
+                        "description": "Kode promo tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/reviews": {
+            "get": {
+                "tags": [
+                    "Reviews"
+                ],
+                "summary": "Daftar review yang telah disetujui",
+                "operationId": "94e7644dfc12e604b868551fc74ed86d",
+                "parameters": [
+                    {
+                        "name": "car_id",
+                        "in": "query"
+                    },
+                    {
+                        "name": "rating",
+                        "in": "query",
+                        "description": "1-5"
+                    },
+                    {
+                        "name": "featured",
+                        "in": "query",
+                        "description": "true/false"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Daftar review"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Reviews"
+                ],
+                "summary": "Kirim review untuk booking yang selesai",
+                "operationId": "254572744ff427a3a4bf34dc7f2949ee",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "booking_id",
+                                    "rating"
+                                ],
+                                "properties": {
+                                    "booking_id": {
+                                        "type": "integer"
+                                    },
+                                    "rating": {
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "comment": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Review berhasil dikirim"
+                    },
+                    "400": {
+                        "description": "Booking belum selesai atau sudah diulas"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/cars/{carId}/reviews": {
+            "get": {
+                "tags": [
+                    "Reviews"
+                ],
+                "summary": "Review untuk mobil tertentu",
+                "operationId": "c212d9d93f531f6adc9eaa30b8d61dae",
+                "parameters": [
+                    {
+                        "name": "carId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Review mobil"
+                    }
+                }
+            }
+        },
+        "/reviews/{id}": {
+            "put": {
+                "tags": [
+                    "Reviews"
+                ],
+                "summary": "Edit review",
+                "operationId": "0060aeb9155ef2ab0c0c6471fd5e82a2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "rating": {
+                                        "type": "integer"
+                                    },
+                                    "comment": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Review diperbarui"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Reviews"
+                ],
+                "summary": "Hapus review",
+                "operationId": "05ba4f44866471920891e4e94e265a8d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Review dihapus"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Admin - Bookings",
+            "description": "Admin - Bookings"
+        },
+        {
+            "name": "Admin - Cars",
+            "description": "Admin - Cars"
+        },
+        {
+            "name": "Admin - Dashboard",
+            "description": "Admin - Dashboard"
+        },
+        {
+            "name": "Admin - Locations",
+            "description": "Admin - Locations"
+        },
+        {
+            "name": "Admin - Payments",
+            "description": "Admin - Payments"
+        },
+        {
+            "name": "Admin - Promotions",
+            "description": "Admin - Promotions"
+        },
+        {
+            "name": "Admin - Reports",
+            "description": "Admin - Reports"
+        },
+        {
+            "name": "Admin - Reviews",
+            "description": "Admin - Reviews"
+        },
+        {
+            "name": "Admin - Settings",
+            "description": "Admin - Settings"
+        },
+        {
+            "name": "Settings",
+            "description": "Settings"
+        },
+        {
+            "name": "Admin - Users",
+            "description": "Admin - Users"
+        },
+        {
+            "name": "Authentication",
+            "description": "Authentication"
+        },
+        {
+            "name": "Notifications",
+            "description": "Notifications"
+        },
+        {
+            "name": "Bookings",
+            "description": "Bookings"
+        },
+        {
+            "name": "Cars",
+            "description": "Cars"
+        },
+        {
+            "name": "Facilities",
+            "description": "Facilities"
+        },
+        {
+            "name": "Locations",
+            "description": "Locations"
+        },
+        {
+            "name": "Payments",
+            "description": "Payments"
+        },
+        {
+            "name": "Promotions",
+            "description": "Promotions"
+        },
+        {
+            "name": "Reviews",
+            "description": "Reviews"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ]
+}
